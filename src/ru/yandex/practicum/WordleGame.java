@@ -20,11 +20,7 @@ public class WordleGame {
 
     private int steps = MAX_STEPS;
     private boolean won;
-    private Random random;
-
-    public WordleGame(WordleDictionary dictionary, PrintWriter log) {
-        this(dictionary, log, new Random());
-    }
+    private final Random random;
 
     public WordleGame(WordleDictionary dictionary, PrintWriter log, Random random) {
         if (dictionary.getWords().isEmpty()) {
@@ -44,24 +40,20 @@ public class WordleGame {
         writeLog("Игра началась. Загаданное слово выбрано, попыток: " + steps);
     }
 
-    public String makeGuess(String input) throws InvalidWordException, WordNotFoundInDictionary {
+    public WordleGame(WordleDictionary dictionary, PrintWriter log) {
+        this(dictionary, log, new Random());
+    }
+
+    public String makeGuess(String input) throws IllegalArgumentException, WordNotFoundInDictionary {
 
         String guess = WordleDictionary.normalize(input);
 
         if (guess.isEmpty()) {
             return getHint();
-        }
-
-        if (!WordleDictionary.isValidFormat(guess)) {
-            throw new InvalidWordException("Введите одно русское слово из пяти букв.");
-        }
-
-        if (!dictionary.contains(guess)) {
+        } else if (!WordleDictionary.isValidFormat(guess)) {
+            throw new IllegalArgumentException("Введите одно русское слово из пяти букв.");
+        } else if (!dictionary.contains(guess)) {
             throw new WordNotFoundInDictionary(guess);
-        }
-
-        if (isFinished()) {
-            throw new IllegalStateException("Игра уже завершена.");
         }
 
         String result = WordleDictionary.compare(guess, answer);
@@ -72,7 +64,7 @@ public class WordleGame {
             won = true;
         }
 
-        writeLog("Ход: " + guess + ", результат: " + result + ", осталось попыток: " + steps + ", победа: " + won);
+        writeLog("Слово игрока: " + guess + ", результат: " + result + ", осталось попыток: " + steps + ", победа: " + won);
 
         return result;
     }
@@ -122,7 +114,7 @@ public class WordleGame {
     }
 
     public boolean isFinished() {
-        return won || steps == 0;
+        return won || steps <= 0;
     }
 
     public boolean isWon() {
