@@ -27,10 +27,10 @@ public class WordleDictionary {
         }
 
         if (normalized.isEmpty()) {
-            throw new IllegalArgumentException("В словаре нет подходящих пятибуквенных слов.");
+            throw new IllegalArgumentException("В словаре нет подходящих пяти буквенных слов.");
         }
 
-        this.words = Collections.unmodifiableList(new ArrayList<>(normalized));
+        this.words = List.copyOf(normalized);
 
         this.wordSet = Collections.unmodifiableSet(normalized);
 
