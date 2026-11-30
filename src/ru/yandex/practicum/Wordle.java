@@ -39,7 +39,7 @@ public class Wordle {
                                 System.out.println("Осталось попыток: " + game.getStepsLeft());
                             }
                         }
-                    } catch (IllegalArgumentException | WordNotFoundInDictionary e) {
+                    } catch (IllegalArgumentException | IllegalStateException| WordNotFoundInDictionary e) {
                         System.out.println(e.getMessage());
                     }
                 }
