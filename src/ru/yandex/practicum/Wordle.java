@@ -45,7 +45,7 @@ public class Wordle {
                 }
 
                 if (game.isWon()) {
-                    System.out.println("Вы угадали!");
+                    System.out.println("Вы угадали! Загаданное слово: " + game.getAnswer());
                 } else {
                     System.out.println("Игра окончена. Загаданное слово: " + game.getAnswer());
                 }
