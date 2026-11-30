@@ -20,8 +20,10 @@ public class WordleDictionaryLoader {
 
         try (BufferedReader reader = new BufferedReader(new FileReader(fileName, StandardCharsets.UTF_8))) {
 
-            while (reader.ready()) {
-                String word = WordleDictionary.normalize(reader.readLine());
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+                String word = WordleDictionary.normalize(line);
 
                 if (WordleDictionary.isValidFormat(word)) {
                     words.add(word);
