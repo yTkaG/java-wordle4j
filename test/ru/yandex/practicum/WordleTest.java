@@ -54,7 +54,7 @@ class WordleTest {
 
     //Тесты игры
     @Test
-    void validGuessConsumesStepAndCanWin() throws Exception {
+    void validGuessConsumesStepAndCanWin() {
         WordleGame game = new WordleGame(dictionary, log, new Random(0));
         String answer = game.getAnswer();
         assertEquals("+++++", game.makeGuess(answer));
@@ -72,7 +72,7 @@ class WordleTest {
     }
 
     @Test
-    void hintIsAValidUnusedCandidate() throws Exception {
+    void hintIsAValidUnusedCandidate() {
         WordleGame game = new WordleGame(dictionary, log, new Random(0));
 
         String hint = game.getHint();
@@ -91,7 +91,7 @@ class WordleTest {
     }
 
     @Test
-    void emptyInputDoesNotConsumeStep() throws Exception {
+    void emptyInputDoesNotConsumeStep() {
         WordleGame game = new WordleGame(dictionary, log, new Random(0));
         String hint = game.makeGuess("");
         assertTrue(dictionary.contains(hint));
