@@ -70,13 +70,13 @@ public class WordleDictionary {
     public static String compare(String guess, String answer) {
         StringBuilder result = new StringBuilder("-----");
 
-        int[] remaining = new int[Character.MAX_VALUE + 1];
+        int[] remaining = new int[32];
 
         for (int i = 0; i < 5; i++) {
             if (guess.charAt(i) == answer.charAt(i)) {
                 result.setCharAt(i, '+');
             } else {
-                remaining[answer.charAt(i)]++;
+                remaining[answer.charAt(i) - 'а']++;
             }
         }
 
@@ -87,9 +87,9 @@ public class WordleDictionary {
 
             char c = guess.charAt(i);
 
-            if (remaining[c] > 0) {
+            if (remaining[c - 'а'] > 0) {
                 result.setCharAt(i, '^');
-                remaining[c]--;
+                remaining[c - 'а']--;
             }
         }
 
