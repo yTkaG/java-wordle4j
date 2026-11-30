@@ -84,9 +84,10 @@ class WordleTest {
         if (!hint.equals(game.getAnswer())) {
             assertNotEquals(hint, secondHint);
         }
-        game.makeGuess("гонец");
+        String guessResult = game.makeGuess("гонец");
         String nextHint = game.getHint();
         assertNotEquals(hint, nextHint);
+        assertEquals(guessResult, WordleDictionary.compare("гонец", nextHint));
     }
 
     @Test
