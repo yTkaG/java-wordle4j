@@ -97,6 +97,16 @@ class WordleTest {
         assertEquals(6, game.getStepsLeft());
     }
 
+    @Test
+    void secondHintRequestWithSingleWordDictionary() {
+        WordleDictionary dictionary = new WordleDictionary(List.of("герой"), null);
+        WordleGame game = new WordleGame(dictionary, null, new Random(0));
+        String hint = game.makeGuess("");
+        assertEquals("герой", hint);
+        assertThrows(IllegalStateException.class, () -> game.makeGuess(""));
+        assertFalse(game.isFinished());
+    }
+
     //Тесты загрузчика словаря
     @Test
     void loadsOnlyFiveLetterRussianWordsAndNormalizesThem() throws Exception {
@@ -110,7 +120,8 @@ class WordleTest {
     }
 
     @Test
-    void missingFileProducesIOException() {WordleDictionaryLoader loader = new WordleDictionaryLoader(new PrintWriter(new StringWriter()));
+    void missingFileProducesIOException() {
+        WordleDictionaryLoader loader = new WordleDictionaryLoader(new PrintWriter(new StringWriter()));
         assertThrows(java.io.IOException.class, () -> loader.load(tempDir.resolve("missing.txt").toString()));
     }
 
